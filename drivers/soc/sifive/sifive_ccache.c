@@ -14,6 +14,7 @@
 #include <linux/device.h>
 #include <linux/bitfield.h>
 #include <asm/cacheinfo.h>
+#include <asm/cacheflush.h>
 #include <soc/sifive/sifive_ccache.h>
 #include <asm/dma-noncoherent.h>
 #define SIFIVE_CCACHE_DIRECCFIX_LOW 0x100
@@ -283,6 +284,8 @@ static int __init sifive_ccache_init(void)
 		#if IS_ENABLED(CONFIG_ARCH_ESWIN_EIC770X_SOC_FAMILY)
 		ccache_way_enable(node_index);
 		riscv_noncoherent_register_cache_ops(&ccache_cmo_ops);
+		riscv_cbom_block_size = SIFIVE_CCACHE_FLUSH64_LINE_LEN;
+		riscv_noncoherent_supported();
 		#endif
 		ccache_config_read(node_index);
 		ccache_cache_ops.get_priv_group = ccache_get_priv_group;

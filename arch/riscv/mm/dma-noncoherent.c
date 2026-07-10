@@ -171,6 +171,7 @@ void riscv_noncoherent_supported(void)
 	WARN(!riscv_cbom_block_size,
 	     "Non-coherent DMA support enabled without a block size\n");
 	noncoherent_supported = true;
+	dma_cache_alignment = ARCH_DMA_MINALIGN;
 }
 
 void __init riscv_set_dma_cache_alignment(void)
