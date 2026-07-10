@@ -762,6 +762,10 @@ int win2030_tbu_power(struct device *dev, bool is_powerUp)
 	pr_debug("%s called!\n", __func__);
 	of_property_for_each_u32(node, "tbus", prop, cur, tbu_id) {
 		pr_debug("tbus = <0x%02x>\n", tbu_id);
+		if (tbu_id == WIN2030_TBUID_0xF00) {
+			tbu_num++;
+			continue;
+		}
 		if (0 == win2030_get_tbu_priv(nid, tbu_id, &tbu_priv_p)) {
 			tbu_client_p = tbu_priv_p->tbu_client_p;
 			if (tbu_client_p->tbu_power_ctl_register) {
@@ -774,9 +778,6 @@ int win2030_tbu_power(struct device *dev, bool is_powerUp)
 				if (ret)
 					return ret;
 			}
-			tbu_num++;
-		}
-		else if (tbu_id == WIN2030_TBUID_0xF00) {
 			tbu_num++;
 		}
 		else {
@@ -818,6 +819,10 @@ int win2030_tbu_power_by_dev_and_node(struct device *dev, struct device_node *no
 	pr_debug("%s called!\n", __func__);
 	of_property_for_each_u32(node, "tbus", prop, cur, tbu_id) {
 		pr_debug("tbus = <0x%02x>\n", tbu_id);
+		if (tbu_id == WIN2030_TBUID_0xF00) {
+			tbu_num++;
+			continue;
+		}
 		if (0 == win2030_get_tbu_priv(nid, tbu_id, &tbu_priv_p)) {
 			tbu_client_p = tbu_priv_p->tbu_client_p;
 			if (tbu_client_p->tbu_power_ctl_register) {
@@ -830,9 +835,6 @@ int win2030_tbu_power_by_dev_and_node(struct device *dev, struct device_node *no
 				if (ret)
 					return ret;
 			}
-			tbu_num++;
-		}
-		else if (tbu_id == WIN2030_TBUID_0xF00) {
 			tbu_num++;
 		}
 		else {
